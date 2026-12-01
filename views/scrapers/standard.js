@@ -65,7 +65,8 @@ const getAttendancePage = async (
 const getReformCouncillorUrls = (councillorsPageHtml) => {
     const $ = cheerio.load(councillorsPageHtml);
 
-    const $councillorRows = $('table.mgStatsTable:first > tbody:first > tr');
+    // Some councils (e.g. Tower Hamlets) list the elected Mayor in a separate table, so read every table
+    const $councillorRows = $('table.mgStatsTable > tbody > tr');
 
     console.log(`${$councillorRows.length} councillors found.`);
 
@@ -99,7 +100,8 @@ const getReformCouncillorUrls = (councillorsPageHtml) => {
 const getCouncillorParties = (councillorsPageHtml) => {
     const $ = cheerio.load(councillorsPageHtml);
 
-    const $councillorRows = $('table.mgStatsTable:first > tbody:first > tr');
+    // Some councils (e.g. Tower Hamlets) list the elected Mayor in a separate table, so read every table
+    const $councillorRows = $('table.mgStatsTable > tbody > tr');
 
     console.log(`${$councillorRows.length} councillors found.`);
 
